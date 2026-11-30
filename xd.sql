@@ -9,3 +9,10 @@ SELECT kod_produktu, nazwa, data_dodania FROM produkty WHERE stan_magazynowy = 0
 SELECT UPPER(CONCAT(imie, " ", nazwisko)) as imie_nazwisko from klienci LIMIT 20;
 SELECT nazwa, LENGTH(nazwa) as dlugosc from produkty WHERE LENGTH(nazwa) > 25 ORDER by LENGTH(nazwa) DESC
 SELECT LOWER(CONCAT(imie, " ", nazwisko)) as login, id_klienta, imie, nazwisko from klienci LIMIT 15;
+SELECT SUBSTRING_INDEX(email, '@', -1) AS email, COUNT(*) AS l_klientow FROM klienci GROUP BY email ORDER BY l_klientow DESC;
+SELECT id_produktu, kod_produktu, LEFT(kod_produktu, 3) AS przedrostek, CAST(SUBSTRING(kod_produktu, 5) AS UNSIGNED) AS numer FROM produkty ORDER BY id_produktu ASC LIMIT 20;
+SELECT id_produktu, nazwa, REPLACE(LOWER(nazwa), ' ', '-') AS slug FROM produkty ORDER BY id_produktu ASC LIMIT 10;
+SELECT id_zamowienia, data_zamowienia, uwagi FROM zamowienia WHERE uwagi LIKE 'faktur%' OR uwagi LIKE '% faktur%';
+SELECT LPAD(id_klienta, 6, '0') AS numer_klienta, imie, nazwisko FROM klienci WHERE id_klienta BETWEEN 1 AND 12;
+SELECT id_klienta, CONCAT(UPPER(LEFT(imie, 1)), '.', UPPER(LEFT(nazwisko, 1)), '.') AS inicjal, UPPER(LEFT(miasto, 3)) AS miasto FROM klienci WHERE id_klienta BETWEEN 1 AND 10;
+SELECT imie, nazwisko, CONCAT_WS(', ', kod_pocztowy, miasto) AS adres FROM klienci WHERE nazwisko LIKE '%ska' AND miasto = 'Warszawa';
