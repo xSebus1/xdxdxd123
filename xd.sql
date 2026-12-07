@@ -16,3 +16,7 @@ SELECT id_zamowienia, data_zamowienia, uwagi FROM zamowienia WHERE uwagi LIKE 'f
 SELECT LPAD(id_klienta, 6, '0') AS numer_klienta, imie, nazwisko FROM klienci WHERE id_klienta BETWEEN 1 AND 12;
 SELECT id_klienta, CONCAT(UPPER(LEFT(imie, 1)), '.', UPPER(LEFT(nazwisko, 1)), '.') AS inicjal, UPPER(LEFT(miasto, 3)) AS miasto FROM klienci WHERE id_klienta BETWEEN 1 AND 10;
 SELECT imie, nazwisko, CONCAT_WS(', ', kod_pocztowy, miasto) AS adres FROM klienci WHERE nazwisko LIKE '%ska' AND miasto = 'Warszawa';
+SELECT nazwa, cena_netto, ROUND(cena_netto * 1.23, 2) AS cena_brutto, ROUND(cena_netto * 1.23, 2) - cena_netto AS kwota_vat FROM produkty ORDER BY cena_netto ASC LIMIT 15;
+SELECT nazwa, cena_netto, ROUND(cena_netto * 1.23, 2) AS cena_brutto, CEIL(cena_netto * 1.23) AS brutto_w_gore, FLOOR(cena_netto * 1.23) AS brutto_w_dol FROM produkty ORDER BY cena_netto DESC LIMIT 15;
+SELECT id_pozycji, id_produktu, ilosc, cena_jednostkowa, rabat_proc, ROUND(ilosc * cena_jednostkowa * (1 - rabat_proc / 100.0), 2) AS po_rabatcie FROM pozycje_zamowien WHERE id_zamowienia = 100;
+SELECT pz.id_pozycji, p.nazwa, pz.cena_jednostkowa, p.cena_netto, ABS(pz.cena_jednostkowa - p.cena_netto) AS roznica FROM pozycje_zamowien pz JOIN produkty p ON pz.id_produktu = p.id_produktu ORDER BY roznica DESC LIMIT 10;
